@@ -1,0 +1,151 @@
+/* =========================
+   Pastel Luxe Portfolio Styles
+   Soft, Balanced & High-Contrast
+   ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+* {
+    scroll-behavior: smooth;
+}
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #ec4899 #fdf2f8;
+    scroll-padding-top: 88px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fdf2f8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f472b6, #a855f7);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ec4899;
+}
+
+/* Skill tags */
+.cute-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cute-tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+/* Project pills */
+.project-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 9999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+}
+
+/* Line clamp */
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Smooth card transitions */
+.portfolio-card {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 60;
+    background: linear-gradient(90deg, #ec4899, #a855f7, #10b981);
+    transition: width 0.08s linear;
+}
+
+/* Active nav link */
+.nav-link.active {
+    color: #db2777;
+    background-color: rgba(251, 207, 232, 0.35);
+}
+
+/* Filter active state */
+.filter-pill.active {
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
+}
+
+/* Toast */
+.toast-banner {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 80;
+    background: #1e1b2e;
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+    border: 1px solid rgba(244, 114, 182, 0.45);
+}
+
+/* Form success default hidden */
+#form-success {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
