@@ -62,20 +62,19 @@ Built with a cute pastel aesthetic, the site showcases projects, skills, experie
 
 ```
 portfolio/
-├── index.html              # Main portfolio page
-├── script.js               # Frontend interactivity (skills, projects, filters, modal, contact)
-├── styles.css              # Custom pastel aesthetics
+├── public/
+│   ├── index.html          # Main portfolio page
+│   ├── css/style.css       # Portfolio styles
+│   ├── js/script.js        # Frontend interactivity
+│   ├── images/             # Hero and profile images
+│   └── Sammani_Wimalarathna.pdf  # CV / Resume
+├── styles.css              # (legacy/alternate stylesheet)
 ├── server.js               # Express server (contact form API)
 ├── vercel.json             # Vercel deployment config
 ├── package.json            # Node.js dependencies
 ├── .env.example            # Environment variables template
 ├── .env                    # Local environment variables (create from .env.example)
-├── Sammani_Wimalarathna.pdf# CV / Resume
-├── css/
-│   └── style.css           # (legacy/alternate stylesheet)
-├── js/
-│   └── script.js           # (legacy/alternate script)
-├── images/                 # Hero image, profile photo, etc.
+├── script.js               # (legacy/alternate script)
 ├── api/
 │   ├── contact.js          # Vercel serverless contact endpoint
 │   └── health.js           # Health check endpoint
@@ -159,7 +158,7 @@ npm run dev  # Start the development server (node server.js)
 
 ## ☁️ Deployment (Vercel)
 
-This project is configured for Vercel via `vercel.json`. The Express server is adapted for Vercel serverless functions under `api/`.
+This project is configured for Vercel via `vercel.json`. Static files are in `public/` so Vercel can serve them from its CDN; the Express server and serverless API functions handle backend requests.
 
 1. Push your code to GitHub.
 2. Import the repo into [Vercel](https://vercel.com).

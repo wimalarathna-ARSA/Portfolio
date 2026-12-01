@@ -2,6 +2,7 @@
   "routes": [
     { "src": "/health", "dest": "/api/health.js" },
     { "src": "/api/contact", "dest": "/api/contact.js", "methods": ["POST", "OPTIONS"] },
+    { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
