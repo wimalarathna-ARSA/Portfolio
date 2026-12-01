@@ -193,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initContactForm();
     initScrollFeatures();
     initScrollReveals();
+    initBackToTop();
 });
 
 function initMobileMenu() {
@@ -577,9 +578,32 @@ renderProjects = function () {
 };
 
 
+/* =========================
+   Back to Top Button
+   ========================= */
+
+function initBackToTop() {
+    const btn = document.getElementById("footer-back-to-top");
+    if (!btn) return;
+
+    const toggleBtn = () => {
+        if (window.scrollY > 300) {
+            btn.classList.add("visible");
+        } else {
+            btn.classList.remove("visible");
+        }
+    };
+
+    window.addEventListener("scroll", toggleBtn, { passive: true });
+    toggleBtn();
+
+    btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
 let toastTimer;
-function showToast(msg) {
-    const toast = document.getElementById("toast-banner");
+function showToast(msg) {    const toast = document.getElementById("toast-banner");
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.remove("hidden");

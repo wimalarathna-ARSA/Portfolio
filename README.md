@@ -21,7 +21,7 @@
 ---
 
 <p align="center">
-  🌐 <b>Live Demo:</b> <a href="https://sammani-wimalarathna.vercel.app" target="_blank">sammani-wimalarathna.vercel.app</a> &nbsp;&bull;&nbsp;
+  🌐 <b>Live Demo:</b> <a href="https://portfoliofinal-git-main-sammanis-projects.vercel.app/" target="_blank">sammani-wimalarathna.vercel.app</a> &nbsp;&bull;&nbsp;
   📄 <b>CV:</b> <a href="Sammani_Wimalarathna.pdf" target="_blank">View PDF</a> &nbsp;&bull;&nbsp;
   🐙 <b>GitHub:</b> <a href="https://github.com/wimalarathna-ARSA" target="_blank">wimalarathna-ARSA</a>
 </p>
