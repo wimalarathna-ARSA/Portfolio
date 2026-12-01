@@ -185,12 +185,14 @@ let searchQuery = "";
 
 document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
+    initLandingAnimations();
     renderProjects();
     initProjectFilters();
     initProjectModal();
     initCopyButtons();
     initContactForm();
     initScrollFeatures();
+    initScrollReveals();
 });
 
 function initMobileMenu() {
@@ -499,6 +501,81 @@ function initScrollFeatures() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 }
+
+/* =========================
+   Landing & Float Animations
+   ========================= */
+
+function initLandingAnimations() {
+    // Hero title staggered entrance
+    const heroLines = document.querySelectorAll("#hero h1 span, #hero p, #hero .inline-flex, #hero .grid > div > div:last-child");
+    const staggerItems = [
+        "#hero .inline-flex",
+        "#hero h1",
+        "#hero p",
+        "#hero .grid.grid-cols-3",
+        "#hero .flex.flex-wrap"
+    ];
+
+    staggerItems.forEach((selector, index) => {
+        const el = document.querySelector(selector);
+        if (el) {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = `all 0.8s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.15}s`;
+            el.classList.add("landing-fade");
+
+            setTimeout(() => {
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0)";
+            }, index * 150 + 100);
+        }
+    });
+
+    // Floating background orbs already have Tailwind animate classes;
+    // ensure they keep floating gently
+    const orbs = document.querySelectorAll("div[class*='animate-float'], div[class*='animate-pulse-soft']");
+    orbs.forEach((orb) => {
+        orb.classList.add("float-pulse");
+    });
+}
+
+function initScrollReveals() {
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+}
+
+/* =========================
+   Project Card Stagger
+   ========================= */
+
+const originalRenderProjects = renderProjects;
+renderProjects = function () {
+    originalRenderProjects.call(this);
+
+    const grid = document.getElementById("projects-grid");
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll(".portfolio-card");
+    cards.forEach((card, index) => {
+        card.classList.add("project-entrance");
+        card.style.animationDelay = `${index * 0.08}s`;
+    });
+};
+
 
 let toastTimer;
 function showToast(msg) {
