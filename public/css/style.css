@@ -403,6 +403,12 @@ html {
         justify-content: center;
     }
 
+    /* Remove hero background image on mobile */
+    #hero {
+        background-image: none !important;
+        background-color: #fff8fb !important;
+    }
+
     .footer-grid {
         gap: 1.5rem;
     }
@@ -410,6 +416,65 @@ html {
     .footer-brand,
     .footer-brand-tagline {
         max-width: 100%;
+    }
+}
+
+/* Contact section mobile compactness */
+@media (max-width: 640px) {
+    #contact {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    #contact .card-lift {
+        border-radius: 20px !important;
+        padding: 1.5rem !important;
+    }
+
+    #contact h2 {
+        font-size: 1.75rem !important;
+    }
+
+    #contact h3 {
+        font-size: 1.25rem !important;
+    }
+
+    #contact p {
+        font-size: 0.875rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Make contact grid stack vertically on mobile */
+    #contact .grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    /* Contact items compact */
+    #contact .flex.items-center.justify-between {
+        padding: 0.75rem !important;
+        gap: 0.75rem !important;
+    }
+
+    #contact .w-8, #contact .w-10 {
+        width: 2rem !important;
+        height: 2rem !important;
+    }
+
+    #contact .text-sm, #contact .text-base {
+        font-size: 0.875rem !important;
+    }
+
+    /* Form inputs compact */
+    #contact input, #contact textarea {
+        padding: 0.6rem 0.8rem !important;
+        font-size: 0.875rem !important;
+    }
+
+    /* Social icons compact */
+    #contact .w-8.sm\\:w-10, #contact .h-8.sm\\:h-10 {
+        width: 2rem !important;
+        height: 2rem !important;
     }
 }
 
