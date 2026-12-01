@@ -295,6 +295,124 @@ html {
     transform: translateY(-3px);
 }
 
+/* Mobile-responsive adjustments */
+@media (max-width: 640px) {
+    .scroll-progress {
+        height: 2px;
+    }
+
+    header {
+        height: 68px;
+    }
+
+    .hero-title {
+        font-size: 1.8rem !important;
+        line-height: 1.2;
+    }
+
+    .stats-grid > div {
+        min-width: unset;
+    }
+
+    .section-subtitle,
+    .p {
+        font-size: 0.95rem;
+    }
+
+    .cute-tag {
+        font-size: 0.68rem;
+        padding: 0.28rem 0.6rem;
+    }
+
+    .project-pill {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+    }
+
+    .filter-pill {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.7rem;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.7rem;
+    }
+
+    /* Mobile project cards stack properly */
+    #projects-grid .portfolio-card {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Contact form mobile */
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    /* Footer mobile */
+    .footer-brand-tagline {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .footer-socials {
+        gap: 0.5rem;
+    }
+
+    .footer-social-link {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+
+    /* Reduce hero spacing on mobile */
+    #hero {
+        padding-top: 100px !important;
+        padding-bottom: 40px !important;
+    }
+
+    /* Skills card mobile padding */
+    .portfolio-card {
+        padding: 1.25rem;
+    }
+
+    /* Experience modules - stack on mobile */
+    .exp-modules,
+    .grid.md\\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.6rem !important;
+    }
+
+    #hero .inline-flex,
+    #hero .flex.flex-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem !important;
+    }
+
+    #hero .inline-flex > *,
+    #hero .flex.flex-wrap > * {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-grid {
+        gap: 1.5rem;
+    }
+
+    .footer-brand,
+    .footer-brand-tagline {
+        max-width: 100%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
