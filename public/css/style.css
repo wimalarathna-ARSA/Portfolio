@@ -426,11 +426,6 @@ html {
         padding-bottom: 2rem !important;
     }
 
-    #contact .card-lift {
-        border-radius: 20px !important;
-        padding: 1.5rem !important;
-    }
-
     #contact h2 {
         font-size: 1.75rem !important;
     }
@@ -444,37 +439,42 @@ html {
         margin-bottom: 1rem !important;
     }
 
-    /* Make contact grid stack vertically on mobile */
-    #contact .grid {
-        grid-template-columns: 1fr !important;
-        gap: 1.5rem !important;
-    }
-
-    /* Contact items compact */
-    #contact .flex.items-center.justify-between {
+    /* Contact info items compact */
+    #contact .flex.items-center.gap-4 {
         padding: 0.75rem !important;
         gap: 0.75rem !important;
     }
 
-    #contact .w-8, #contact .w-10 {
-        width: 2rem !important;
-        height: 2rem !important;
+    #contact .w-10.h-10 {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
     }
 
-    #contact .text-sm, #contact .text-base {
-        font-size: 0.875rem !important;
-    }
-
-    /* Form inputs compact */
     #contact input, #contact textarea {
         padding: 0.6rem 0.8rem !important;
         font-size: 0.875rem !important;
     }
 
     /* Social icons compact */
-    #contact .w-8.sm\\:w-10, #contact .h-8.sm\\:h-10 {
-        width: 2rem !important;
-        height: 2rem !important;
+    #contact .w-10.h-10.rounded-2xl {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+    }
+
+    /* Project cards mobile */
+    #projects-grid .portfolio-card {
+        margin-bottom: 0.5rem;
+        break-inside: avoid;
+    }
+
+    /* Filter pills mobile */
+    #project-filters {
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+    }
+    #project-filters::-webkit-scrollbar {
+        display: none;
     }
 }
 
