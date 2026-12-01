@@ -11,6 +11,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["ai", "fullstack"],
         tone: "pink",
+        githubUrl: "https://github.com/Chamisew/R26-SE-021.git",
         summary: "Predicts memory leaks and CPU spikes in microservice systems. Developed the Queue-Aware CPU Spike Analyzer (arrival rate, throughput, backlog, Queue Pressure Index) with dynamic baselines and cascading-failure (Patient Zero) analysis, giving ~25–30 s early warning before latency collapse.",
         highlight: "Research results: memory predictor mean F1 0.857 and ROC-AUC 0.906 across five projects; CPU predictor anticipated 71.88% of failure events with ~9.74 min average advance warning.",
         tech: ["Python", "FastAPI", "Scikit-learn", "Random Forest", "React", "Docker", "REST APIs", "Queueing Theory"]
@@ -23,6 +24,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack", "mobile"],
         tone: "purple",
+        githubUrl: "https://github.com/wimalarathna-ARSA/SE4040-SmartSolar-Microgrid.git",
         summary: "Android and web platform connecting solar Prosumers with microgrid stations: GPS station discovery, battery-slot reservations, QR-code energy-transfer verification, role-based dashboards, JWT/BCrypt/email-OTP security, SQLite offline support, and IIS deployment.",
         tech: ["C#", "ASP.NET Core (.NET 11)", "React 19", "Java", "MongoDB Atlas", "SQLite", "Bootstrap 5", "JWT", "Google Maps API", "OSMDroid", "ZXing", "IIS"]
     },
@@ -34,6 +36,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack"],
         tone: "mint",
+        githubUrl: "https://github.com/Chamisew/Cloud-Microservices-Assignment-2026.git",
         summary: "Cloud-native microservices platform with API Gateway, User/Queue/Token/Notification services, CI/CD pipelines, and comprehensive Swagger documentation.",
         tech: ["Python", "Flask", "MongoDB", "Docker", "GitHub Actions", "Azure Container Registry", "REST APIs", "Microservices", "Swagger/OpenAPI"]
     },
@@ -45,6 +48,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["ai"],
         tone: "pink",
+        githubUrl: "https://github.com/Chamisew/ML_Assignment.git",
         summary: "ML system predicting football positions (Attacker/Midfielder/Defender) from ~19,000 FIFA 22 records. Compared Decision Tree, Random Forest, KNN, and Logistic Regression with SMOTE oversampling.",
         tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter Notebook"]
     },
@@ -56,6 +60,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["ai", "fullstack"],
         tone: "peach",
+        githubUrl: "https://github.com/Chamisew/CTSE-Assignment2-Smartbudget-ai.git",
         summary: "AI-powered expense management using a multi-agent architecture (CrewAI) for automated categorisation, statistical analysis, and real-time web dashboard visualisation.",
         tech: ["Python", "CrewAI", "LangChain", "Ollama (LLM)", "SQLite", "LanceDB", "FastAPI", "HTML"]
     },
@@ -67,6 +72,7 @@ const PROJECTS = [
         mode: "Individual",
         categories: ["fullstack"],
         tone: "purple",
+        githubUrl: "https://github.com/wimalarathna-ARSA/AF02.git",
         summary: "Interactive web app for exploring countries with a 3D globe, side-by-side comparisons, favourites, authentication, and theme customisation.",
         tech: ["React.js", "Tailwind CSS", "Framer Motion", "REST Countries API", "Three.js", "Leaflet Maps", "Context API"]
     },
@@ -78,6 +84,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["mobile", "ai"],
         tone: "pink",
+        githubUrl: "https://github.com/Chamisew/StudyBuddy.git",
         summary: "Cross-platform mobile app for collaborative learning with AI assistance, real-time database, file sharing, QR codes, and progress tracking.",
         tech: ["React Native", "Expo", "Firebase (Auth, Firestore, Storage)", "Gemini AI"]
     },
@@ -89,6 +96,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack", "mobile"],
         tone: "mint",
+        githubUrl: "https://github.com/Chamisew/wasteManagement.git",
         summary: "Full-stack waste management platform with real-time bin monitoring, scheduling, collector mobile app, discount codes, PDF reports, and role-based dashboards.",
         tech: ["MERN", "React Native (Expo)", "Tailwind CSS", "Chart.js", "jsPDF"]
     },
@@ -100,6 +108,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack"],
         tone: "purple",
+        githubUrl: "https://github.com/Chamisew/DS.git",
         summary: "Scalable microservices food delivery platform with role-based auth (customer/restaurant/delivery/admin), cart, order tracking, and notifications.",
         tech: ["MERN", "Docker", "Kubernetes"]
     },
@@ -111,6 +120,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack"],
         tone: "pink",
+        githubUrl: "https://github.com/DulakshanaMalith/ITP-Lifestyle-Planner.git",
         summary: "Full-stack productivity app with reminders, notifications, and task scheduling.",
         tech: ["MongoDB", "Express.js", "React.js", "Node.js"]
     },
@@ -122,6 +132,7 @@ const PROJECTS = [
         mode: "Individual",
         categories: ["mobile"],
         tone: "purple",
+        githubUrl: "https://github.com/wimalarathna-ARSA/TaskApp.git",
         summary: "Android mobile app for task management with local persistence.",
         tech: ["Kotlin", "SharedPreferences"]
     },
@@ -133,6 +144,7 @@ const PROJECTS = [
         mode: "Individual",
         categories: ["mobile"],
         tone: "mint",
+        githubUrl: "https://github.com/wimalarathna-ARSA/QuizeMobileApp.git",
         summary: "Android quiz application built with Kotlin.",
         tech: ["Kotlin"]
     },
@@ -144,6 +156,7 @@ const PROJECTS = [
         mode: "Group",
         categories: ["fullstack"],
         tone: "peach",
+        githubUrl: "https://github.com/dhananjithakshi/oop-Project.git",
         summary: "Online platform streamlining medicine and drug ordering for users.",
         tech: ["Java", "HTML5", "CSS", "JavaScript", "MySQL"]
     }
@@ -315,6 +328,7 @@ function initProjectModal() {
     const descEl = document.getElementById("modal-desc");
     const highlightEl = document.getElementById("modal-highlight");
     const techEl = document.getElementById("modal-tech");
+    const githubLinkEl = document.getElementById("modal-github");
 
     if (!grid || !modal) return;
 
@@ -338,6 +352,7 @@ function initProjectModal() {
         techEl.innerHTML = project.tech
             .map((tech) => `<span class="project-pill ${t.pill}">${escapeHtml(tech)}</span>`)
             .join("");
+        githubLinkEl.href = project.githubUrl;
 
         modal.classList.remove("hidden");
         document.body.style.overflow = "hidden";
