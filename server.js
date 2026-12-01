@@ -31,12 +31,16 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-app.listen(PORT, async () => {
-  console.log(`[SUCCESS] Portfolio server running at http://localhost:${PORT}`);
-  try {
-    const user = await verifyMailer();
-    console.log(`[SUCCESS] Gmail Nodemailer ready (${user})`);
-  } catch (err) {
-    console.warn(`[WARN] Gmail Nodemailer not ready: ${err.message}`);
-  }
-});
+if (require.main === module) {
+  app.listen(PORT, async () => {
+    console.log(`[SUCCESS] Portfolio server running at http://localhost:${PORT}`);
+    try {
+      const user = await verifyMailer();
+      console.log(`[SUCCESS] Gmail Nodemailer ready (${user})`);
+    } catch (err) {
+      console.warn(`[WARN] Gmail Nodemailer not ready: ${err.message}`);
+    }
+  });
+}
+
+module.exports = app;
